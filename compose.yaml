@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ticketing
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: localdev
+    ports:
+    - "5432:5432"
+    volumes:
+    - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:
