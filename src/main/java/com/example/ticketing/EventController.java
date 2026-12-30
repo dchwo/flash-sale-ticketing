@@ -7,13 +7,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class EventController {
 
-    record Event(int id, String name, int seatsLeft) {}
+    private final EventRepository eventRepository;
+
+    public EventController(EventRepository eventRepository) {
+        this.eventRepository = eventRepository;
+    }
 
     @GetMapping("/api/events")
     public List<Event> getEvents() {
-        return List.of(
-            new Event(1, "Launch Night Concert", 100),
-            new Event(2, "Main Event Concert", 300)
-        );
+        return eventRepository.findAll();
     }
 }
