@@ -27,4 +27,11 @@ public class Event {
     public int getSeatsLeft() {
         return seatsLeft;
     }
+
+    public void bookSeat() {
+        if (seatsLeft <= 0) {
+            throw new IllegalStateException("Sold out");
+        }
+        seatsLeft = seatsLeft - 1;
+    }
 }
